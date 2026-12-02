@@ -10,6 +10,9 @@ plugin.byhip.studio (GitHub Pages, `main` dalının kökü). Hip Medya sitelerin
 | `hip-monitor-agent/info.json` | HIP Monitor Agent sürümü, ZIP adresi ve SHA-256 doğrulaması. |
 | `hip-monitor-agent/hip-monitor-agent-X.Y.Z.zip` | İmzalı isteklerle salt okunur sağlık endpoint'i sunan bağımsız WordPress eklentisi. |
 | `hip-monitor-agent/index.html` | Monitor Agent indirme ve sürüm sayfası. |
+| `hip-image-optimizer/info.json` | Hip Image Optimizer sürümü, ZIP adresi ve SHA-256 doğrulaması. |
+| `hip-image-optimizer/hip-image-optimizer-X.Y.Z.zip` | Görselleri WebP'ye çeviren, 500 KB sınırı uygulayan ve orijinalleri kaldıran eklenti. |
+| `hip-image-optimizer/index.html` | Image Optimizer indirme ve sürüm sayfası. |
 
 ## Yeni sürüm yayınlama
 
@@ -18,6 +21,12 @@ Dosyalar elle düzenlenmez; hip-space reposunda üretilir:
 ```
 npm run space -- plugin:build --out=../byhip-plugins
 npm run space -- plugin:build --plugin=hip-monitor-agent --out=../byhip-plugins
+```
+
+Hip Image Optimizer'ın kaynağı ayrı repoda ([selim-create/hip-image-optimizer](https://github.com/selim-create/hip-image-optimizer)):
+
+```
+php bin/build.php --out=../byhip-plugins --tested=7.1
 ```
 
 Sonra bu repoda commit ve push yapılır. `info.json` yayımlandığında, ilgili güncelleyiciyi içeren eklenti sürümleri yeni sürümü WordPress güncelleme kontrolünde görür. Monitor Agent 0.1.0 otomatik güncelleyici içermez; ilk geçiş elle yapılır. hip.space'te Ayarlar › WordPress › **Hepsini şimdi güncelle** beklemeden başlatır.
